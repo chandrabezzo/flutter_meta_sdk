@@ -1,3 +1,6 @@
+## [1.0.7] - December 16 2026
+* Add fetchDeferredAppLink for deferred deep links of Meta ads
+
 ## [1.0.6] - June 4 2026
 * Updates minimum supported SDK version to Flutter 3.44/Dart 3.12.
 * Migrates to built-in Kotlin
