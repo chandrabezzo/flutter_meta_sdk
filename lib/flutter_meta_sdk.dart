@@ -312,6 +312,19 @@ class FlutterMetaSdk {
     return _channel.invokeMethod<void>('setAdvertiserTracking', args);
   }
 
+  /// Returns the deferred deep link of the Meta ad that led to this install,
+  /// or null if there is none.
+  ///
+  /// Needs the advertising ID, so on iOS call it only after the user allowed
+  /// tracking (ATT). The iOS SDK asks Meta only on the first call after an
+  /// install, even if that call fails; every later call returns null.
+  ///
+  /// Throws a [PlatformException] if the iOS SDK reports an error. The Android
+  /// SDK does not report errors and returns null instead.
+  Future<String?> fetchDeferredAppLink() {
+    return _channel.invokeMethod<String>('fetchDeferredAppLink');
+  }
+
   /// The start of a paid subscription for a product or service you offer.
   /// See:
   ///   - https://developers.facebook.com/docs/marketing-api/app-event-api/

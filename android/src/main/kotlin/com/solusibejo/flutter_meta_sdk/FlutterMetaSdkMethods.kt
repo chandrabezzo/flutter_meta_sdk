@@ -1,10 +1,14 @@
 package com.solusibejo.flutter_meta_sdk
 
 import android.app.Application
+import android.content.Context
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import com.facebook.FacebookSdk
 import com.facebook.appevents.AppEventsConstants
 import com.facebook.appevents.AppEventsLogger
+import com.facebook.applinks.AppLinkData
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.util.*
@@ -84,6 +88,16 @@ object FlutterMetaSdkMethods {
     //not an android implementation as of yet
     fun setAdvertiserTracking(result: MethodChannel.Result) {
         result.success(null)
+    }
+
+    /** Asks Meta for the deferred deep link of the ad that led to the install. */
+    fun fetchDeferredAppLink(context: Context, result: MethodChannel.Result) {
+        AppLinkData.fetchDeferredAppLinkData(context) { appLinkData ->
+            // Called on a background thread, the result needs the main thread.
+            Handler(Looper.getMainLooper()).post {
+                result.success(appLinkData?.targetUri?.toString())
+            }
+        }
     }
 
     fun logEvent(appEventsLogger: AppEventsLogger, call: MethodCall, result: MethodChannel.Result) {

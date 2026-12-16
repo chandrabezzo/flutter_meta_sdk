@@ -83,6 +83,9 @@ public class FlutterMetaSdkPlugin: NSObject, FlutterPlugin {
             case "setAdvertiserTracking":
                 FlutterMetaSdkMethods.setAdvertiserTracking(call, result: result)
                 break
+            case "fetchDeferredAppLink":
+                FlutterMetaSdkMethods.fetchDeferredAppLink(result: result)
+                break
             default:
                 result(FlutterMethodNotImplemented)
             }

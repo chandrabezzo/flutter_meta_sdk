@@ -126,6 +126,25 @@ class FlutterMetaSdkMethods {
         result(nil)
     }
     
+    /// Asks Meta for the deferred deep link of the ad that led to the install.
+    /// The SDK only does this on the first call after an install.
+    static func fetchDeferredAppLink(result: @escaping FlutterResult) {
+        AppLinkUtility.fetchDeferredAppLink { url, error in
+            // The SDK does not always call back on the main thread.
+            DispatchQueue.main.async {
+                if let error = error {
+                    result(FlutterError(
+                        code: "FETCH_DEFERRED_APP_LINK_FAILED",
+                        message: "\(error)",
+                        details: nil
+                    ))
+                } else {
+                    result(url?.absoluteString)
+                }
+            }
+        }
+    }
+
     static func activateApp(){
         AppEvents.shared.activateApp()
     }

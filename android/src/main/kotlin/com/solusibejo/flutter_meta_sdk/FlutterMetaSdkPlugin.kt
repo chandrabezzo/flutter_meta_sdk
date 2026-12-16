@@ -70,6 +70,7 @@ class FlutterMetaSdkPlugin: FlutterPlugin, MethodCallHandler {
       )
       "logPurchase" -> FlutterMetaSdkMethods.purchased(appEventsLogger, call, result)
       "setAdvertiserTracking" -> FlutterMetaSdkMethods.setAdvertiserTracking(result)
+      "fetchDeferredAppLink" -> FlutterMetaSdkMethods.fetchDeferredAppLink(context, result)
       else -> result.notImplemented()
     }
   }
